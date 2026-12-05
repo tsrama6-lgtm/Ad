@@ -1,0 +1,1726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ENGLISH TEACHERS HUB THENI - SSLC Advertisement Poster Game</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --indigo: #4338ca;
+      --teal: #0d9488;
+      --amber: #d97706;
+      --rose: #e11d48;
+      --purple: #7c3aed;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(155deg, #eef2ff 0%, #f0fdfa 55%, #fffbeb 100%);
+      min-height: 100vh;
+      color: var(--text);
+      padding-bottom: 45px;
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #6d28d9 50%, #0f766e 100%);
+      color: #fff;
+      text-align: center;
+      padding: 20px 15px;
+      box-shadow: 0 6px 18px rgba(30, 58, 138, 0.25);
+    }
+
+    header h1 {
+      font-size: 1.45rem;
+      letter-spacing: 0.7px;
+      margin-bottom: 4px;
+    }
+
+    header h2 {
+      font-size: 0.98rem;
+      color: #fde047;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .credit-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 20px auto;
+      padding: 0 15px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+      border: 1.5px solid #e2e8f0;
+      margin-bottom: 18px;
+    }
+
+    .top-bar {
+      display: grid;
+      grid-template-columns: 1.2fr 1.2fr 1.6fr;
+      gap: 12px;
+      align-items: end;
+    }
+
+    @media (max-width: 780px) {
+      .top-bar {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    input[type="text"], select, textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--indigo);
+      box-shadow: 0 0 0 3px rgba(67, 56, 202, 0.12);
+    }
+
+    /* Hints Strip */
+    .hints-box {
+      background: linear-gradient(135deg, #eff6ff, #f5f3ff);
+      border: 2px solid #818cf8;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+    }
+
+    .hints-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .hints-title {
+      font-weight: 800;
+      color: #1e3a8a;
+      font-size: 0.96rem;
+    }
+
+    .hint-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 6px;
+    }
+
+    .hint-pill {
+      background: #fff;
+      border: 1.5px solid #a5b4fc;
+      color: #312e81;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .hint-pill:hover {
+      background: #4338ca;
+      color: #fff;
+    }
+
+    .hint-pill.used {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #14532d;
+    }
+
+    /* Two-Column Studio */
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 840px) {
+      .studio-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .step-block {
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 13px;
+      margin-bottom: 12px;
+    }
+
+    .step-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: #1e3a8a;
+      margin-bottom: 6px;
+    }
+
+    .mark-tag {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+
+    .mark-tag.earned {
+      background: #dcfce7;
+      color: #15803d;
+      border-color: #86efac;
+    }
+
+    .quick-choices {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 7px;
+    }
+
+    .choice-chip {
+      background: #eef2ff;
+      color: #3730a3;
+      border: 1px solid #c7d2fe;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .choice-chip:hover {
+      background: #4338ca;
+      color: #fff;
+    }
+
+    /* Picture Gallery Grid */
+    .pic-gallery {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    @media (max-width: 520px) {
+      .pic-gallery {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .pic-thumb {
+      background: #fff;
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 5px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #334155;
+      transition: all 0.15s;
+    }
+
+    .pic-thumb:hover,
+    .pic-thumb.active {
+      border-color: #4338ca;
+      background: #eef2ff;
+      transform: translateY(-2px);
+    }
+
+    .pic-thumb svg {
+      width: 34px;
+      height: 34px;
+      margin-bottom: 2px;
+    }
+
+    /* Theme & Border Swatches */
+    .theme-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .swatch-btn {
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      border: 2px solid transparent;
+    }
+
+    .swatch-btn.active {
+      outline: 2.5px solid #0f172a;
+      transform: scale(1.04);
+    }
+
+    /* 5-Mark Score Meter */
+    .score-meter-card {
+      background: linear-gradient(90deg, #1e1b4b, #312e81);
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .meter-score {
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: #fde047;
+    }
+
+    /* Live Interactive Advertisement Poster Preview */
+    .poster-frame-outer {
+      background: #ffffff;
+      padding: 14px;
+      border-radius: 14px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+    }
+
+    .ad-poster {
+      border: 5px double #1e3a8a;
+      border-radius: 10px;
+      padding: 16px 14px;
+      min-height: 455px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+      position: relative;
+      transition: all 0.25s ease;
+    }
+
+    .theme-royal {
+      background: linear-gradient(180deg, #eff6ff 0%, #ffffff 50%, #fefce8 100%);
+      border-color: #1e3a8a;
+      color: #1e3a8a;
+    }
+    .theme-royal .poster-header-banner { background: #1e3a8a; color: #fde047; }
+    .theme-royal .poster-offer-star { background: #dc2626; color: #fff; }
+    .theme-royal .poster-footer-bar { background: #1e3a8a; color: #fff; }
+
+    .theme-festive {
+      background: linear-gradient(180deg, #fff1f2 0%, #fffbeb 55%, #fef2f2 100%);
+      border-color: #be123c;
+      color: #881337;
+    }
+    .theme-festive .poster-header-banner { background: #be123c; color: #fef08a; }
+    .theme-festive .poster-offer-star { background: #d97706; color: #fff; }
+    .theme-festive .poster-footer-bar { background: #881337; color: #fff; }
+
+    .theme-emerald {
+      background: linear-gradient(180deg, #ecfdf5 0%, #ffffff 55%, #f0fdfa 100%);
+      border-color: #065f46;
+      color: #064e3b;
+    }
+    .theme-emerald .poster-header-banner { background: #065f46; color: #fef08a; }
+    .theme-emerald .poster-offer-star { background: #ea580c; color: #fff; }
+    .theme-emerald .poster-footer-bar { background: #064e3b; color: #fff; }
+
+    .theme-sunset {
+      background: linear-gradient(180deg, #fff7ed 0%, #ffffff 55%, #fefce8 100%);
+      border-color: #c2410c;
+      color: #7c2d12;
+    }
+    .theme-sunset .poster-header-banner { background: #c2410c; color: #fef9c3; }
+    .theme-sunset .poster-offer-star { background: #4338ca; color: #fff; }
+    .theme-sunset .poster-footer-bar { background: #7c2d12; color: #fff; }
+
+    .border-dashed { border-style: dashed !important; border-width: 4px !important; }
+    .border-solid { border-style: solid !important; border-width: 5px !important; }
+    .border-double { border-style: double !important; border-width: 6px !important; }
+
+    .poster-header-banner {
+      padding: 11px 10px;
+      border-radius: 8px;
+      font-size: 1.28rem;
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+    }
+
+    .poster-slogan {
+      font-style: italic;
+      font-weight: 800;
+      font-size: 0.98rem;
+      margin: 8px 0 4px;
+    }
+
+    .poster-offer-star {
+      display: inline-block;
+      margin: 4px auto 8px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 0.92rem;
+      letter-spacing: 0.4px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.16);
+      transform: rotate(-1.2deg);
+    }
+
+    /* Picture + Features Middle Zone */
+    .poster-body-zone {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin: 6px 0;
+    }
+
+    .poster-body-zone.side-layout {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      text-align: left;
+    }
+
+    .poster-pic-box {
+      background: #ffffff;
+      border: 2px solid currentColor;
+      border-radius: 12px;
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+      flex-shrink: 0;
+    }
+
+    .poster-pic-box svg {
+      width: 105px;
+      height: 105px;
+      display: block;
+    }
+
+    .poster-pic-box img {
+      max-width: 120px;
+      max-height: 110px;
+      border-radius: 8px;
+      object-fit: contain;
+    }
+
+    .poster-features {
+      text-align: left;
+      padding: 10px 14px;
+      background: rgba(255, 255, 255, 0.86);
+      border: 1.5px dashed currentColor;
+      border-radius: 10px;
+      width: 100%;
+      font-weight: 700;
+      font-size: 0.92rem;
+      line-height: 1.55;
+    }
+
+    .poster-features ul {
+      list-style: none;
+    }
+
+    .poster-features li::before {
+      content: "★ ";
+      color: #d97706;
+    }
+
+    .poster-footer-bar {
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      margin-top: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s;
+    }
+
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: linear-gradient(135deg, #1e3a8a, #4338ca); color: #fff; }
+    .btn-teal { background: linear-gradient(135deg, #0d9488, #0f766e); color: #fff; }
+    .btn-amber { background: linear-gradient(135deg, #ea580c, #d97706); color: #fff; }
+    .btn-whatsapp { background: linear-gradient(135deg, #16a34a, #15803d); color: #fff; }
+    .btn-outline { background: #fff; color: #1e3a8a; border: 1.5px solid #1e3a8a; }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn-row .btn {
+      flex: 1 1 180px;
+    }
+
+
+    .locked-banner {
+      background: linear-gradient(90deg, #065f46, #1e3a8a);
+      color: #fde047;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .eval-card {
+      background: #fffbeb;
+      border: 2px solid #f59e0b;
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 14px;
+      display: none;
+    }
+
+    .eval-title {
+      font-weight: 900;
+      font-size: 1rem;
+      color: #92400e;
+      margin-bottom: 8px;
+    }
+
+    .eval-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      padding: 4px 0;
+      border-bottom: 1px dashed #fde68a;
+    }
+
+    .locked-mode input,
+    .locked-mode textarea,
+    .locked-mode select {
+      background: #f1f5f9 !important;
+      opacity: 0.88;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #334155;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <header>
+    <h1>ENGLISH TEACHERS HUB THENI</h1>
+    <h2>SSLC ENGLISH (Q.39) — INTERACTIVE ADVERTISEMENT POSTER DESIGN GAME</h2>
+    <div class="credit-badge">BY T.S.RAMACHANDRAN, ELT, GHSS ERASAKKANAYAKANUR</div>
+  </header>
+
+  <div class="container">
+    <!-- STUDENT & PAPER SELECTOR -->
+    <div class="card">
+      <div class="top-bar">
+        <div>
+          <label for="stu-name">Student Name *</label>
+          <input type="text" id="stu-name" placeholder="Enter your name" />
+        </div>
+        <div>
+          <label for="stu-school">Class & School Name *</label>
+          <input type="text" id="stu-school" placeholder="e.g., X-A, GHSS Erasakkanayakanur" />
+        </div>
+        <div>
+          <label for="ad-select">Choose Exam Question (All 18 Papers)</label>
+          <select id="ad-select" onchange="loadAdPrompt()"></select>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXAM HINTS PANEL -->
+    <div class="hints-box">
+      <div class="hints-header">
+        <span class="hints-title" id="prompt-paper-label">Question 39 (PTA-1): Prepare an attractive advertisement using the hints below:</span>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline" style="padding:5px 11px; font-size:0.8rem;" onclick="speakPrompt()">Read Hints (0.8x)</button>
+          <button type="button" class="btn btn-amber" style="padding:5px 11px; font-size:0.8rem;" onclick="autoFillModel()">Show 5/5 Model Ad</button>
+          <button type="button" class="btn btn-outline" style="padding:5px 11px; font-size:0.8rem;" onclick="clearPoster()">Clear & Try Myself</button>
+        </div>
+      </div>
+      <div style="font-size:0.84rem; color:#475569; margin-bottom:6px;">
+        <strong>Game Rule:</strong> Pick a <strong>Picture/Illustration</strong>, tap the hint pills, and complete all 5 poster blocks to earn <strong>5 / 5 Exam Marks</strong>!
+      </div>
+      <div class="hint-pills" id="hint-pills"></div>
+    </div>
+
+    <!-- TWO-COLUMN INTERACTIVE DESIGN STUDIO -->
+    <div class="studio-grid">
+      <!-- LEFT: 5-MARK POSTER BUILDER CONTROLS -->
+      <div class="card" style="margin-bottom:0;">
+        <div class="step-block">
+          <div class="step-label">
+            <span>1. Catchy Brand / Shop Heading</span>
+            <span class="mark-tag" id="tag-title">+1 Mark</span>
+          </div>
+          <div class="quick-choices" id="choices-title"></div>
+          <input type="text" id="inp-title" placeholder="Type catchy title (e.g., MANI VILAS - PURE VEG)" oninput="updatePoster()" onkeyup="updatePoster()" onchange="updatePoster()" />
+        </div>
+
+        <div class="step-block">
+          <div class="step-label">
+            <span>2. Choose Poster Picture / Illustration</span>
+            <span class="mark-tag earned" id="tag-pic">Picture Ready</span>
+          </div>
+          <div class="pic-gallery" id="pic-gallery"></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:4px;">
+            <label style="margin:0; font-size:0.78rem; color:#334155;">Or upload your own picture:</label>
+            <input type="file" id="inp-upload-pic" accept="image/*" style="font-size:0.78rem; width:auto;" onchange="handleCustomImage(event)" />
+          </div>
+          <div class="theme-row" style="margin-top:6px;">
+            <button type="button" class="choice-chip" onclick="setPicLayout('top')">Picture Above List</button>
+            <button type="button" class="choice-chip" onclick="setPicLayout('side')">Picture Beside List</button>
+          </div>
+        </div>
+
+        <div class="step-block">
+          <div class="step-label">
+            <span>3. Slogan & Special Offer Star Badge</span>
+            <span class="mark-tag" id="tag-offer">+1 Mark</span>
+          </div>
+          <div class="quick-choices" id="choices-offer"></div>
+          <input type="text" id="inp-slogan" placeholder="Catchy slogan (e.g., Taste that feels like home!)" oninput="updatePoster()" onkeyup="updatePoster()" onchange="updatePoster()" style="margin-bottom:6px;" />
+          <input type="text" id="inp-offer" placeholder="Offer badge (e.g., 200 Pure Veg Varieties!)" oninput="updatePoster()" onkeyup="updatePoster()" onchange="updatePoster()" />
+        </div>
+
+        <div class="step-block">
+          <div class="step-label">
+            <span>4. Key Features / Products (One per line)</span>
+            <span class="mark-tag" id="tag-features">+1 Mark</span>
+          </div>
+          <textarea id="inp-features" rows="3" placeholder="Tasty & Hygienic&#10;Homemade Taste&#10;200 Varieties to Select" oninput="updatePoster()" onkeyup="updatePoster()" onchange="updatePoster()"></textarea>
+        </div>
+
+        <div class="step-block">
+          <div class="step-label">
+            <span>5. Address, Contact & Border Theme</span>
+            <span class="mark-tag" id="tag-address">+1 Mark</span>
+          </div>
+          <input type="text" id="inp-address" placeholder="Address / Contact (e.g., V.E. Road, Tuticorin)" oninput="updatePoster()" onkeyup="updatePoster()" onchange="updatePoster()" />
+          <div class="theme-row">
+            <button type="button" class="swatch-btn active" style="background:#dbeafe; color:#1e3a8a;" onclick="setTheme('theme-royal', this)">Royal Blue</button>
+            <button type="button" class="swatch-btn" style="background:#ffe4e6; color:#881337;" onclick="setTheme('theme-festive', this)">Festive Crimson</button>
+            <button type="button" class="swatch-btn" style="background:#d1fae5; color:#064e3b;" onclick="setTheme('theme-emerald', this)">Fresh Emerald</button>
+            <button type="button" class="swatch-btn" style="background:#ffedd5; color:#7c2d12;" onclick="setTheme('theme-sunset', this)">Warm Gold</button>
+          </div>
+          <div class="theme-row" style="margin-top:6px;">
+            <button type="button" class="choice-chip" onclick="setBorder('border-double')">Double Border</button>
+            <button type="button" class="choice-chip" onclick="setBorder('border-solid')">Solid Border</button>
+            <button type="button" class="choice-chip" onclick="setBorder('border-dashed')">Dashed Frame</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: LIVE SCORE METER + LIVE ADVERTISEMENT POSTER WITH PICTURE -->
+      <div>
+        <div class="score-meter-card">
+          <div>
+            <div style="font-size:0.8rem; opacity:0.85;">SSLC 5-MARK RUBRIC METER</div>
+            <div class="meter-score" id="meter-score">Score: 1 / 5 Marks</div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:0.8rem; opacity:0.85;">HINTS COVERED</div>
+            <div style="font-weight:800; color:#6ee7b7;" id="hints-covered">0 / 0 Hints</div>
+          </div>
+        </div>
+
+        <div class="poster-frame-outer">
+          <div id="ad-poster" class="ad-poster theme-royal border-double">
+            <div class="poster-header-banner" id="view-title">YOUR BRAND TITLE HERE</div>
+            <div class="poster-slogan" id="view-slogan">“Your Catchy Slogan Appears Here”</div>
+            <div class="poster-offer-star" id="view-offer">SPECIAL OFFER / HIGHLIGHT</div>
+
+            <div class="poster-body-zone side-layout" id="poster-body-zone">
+              <div class="poster-pic-box" id="view-pic-box"></div>
+              <div class="poster-features">
+                <ul id="view-features">
+                  <li>Add key features from the hints...</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="poster-footer-bar" id="view-address">Address & Contact Details | Hurry! Visit Today!</div>
+          </div>
+        </div>
+
+        <div class="locked-banner" id="locked-banner">
+          <span>🔒 POSTER CREATED & LOCKED FOR EVALUATION</span>
+          <button type="button" class="btn btn-outline" style="padding:4px 10px; font-size:0.78rem;" onclick="unlockPoster()">✏️ Edit Poster</button>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-amber" id="btn-create-lock" onclick="createAndLockPoster()">✅ Create & Lock Poster (Finish)</button>
+          <button type="button" class="btn btn-primary" id="btn-dl-eval" onclick="downloadPosterPDF()">📄 Download Poster & Evaluation (PDF)</button>
+          <button type="button" class="btn btn-whatsapp" onclick="shareAdWhatsApp()">📱 Share Score on WhatsApp</button>
+          <button type="button" class="btn btn-teal" onclick="nextAdPrompt()">➡️ Next Exam Ad Challenge</button>
+        </div>
+
+        <div class="eval-card" id="eval-card">
+          <div class="eval-title" id="eval-summary-heading">5-Mark Evaluation Scorecard</div>
+          <div id="eval-breakdown-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    Courtesy: T.S.RAMACHANDRAN, ELT, GHSS ERASAKKANAYAKANUR | ENGLISH TEACHERS HUB THENI
+  </footer>
+
+  <script>
+    // Crisp, colorful inline SVG illustrations for every SSLC Advertisement topic
+    const SVG_ICONS = {
+      food: {
+        label: "Veg Feast",
+        svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="54" r="36" fill="#fef3c7" stroke="#d97706" stroke-width="3"/>
+          <ellipse cx="50" cy="60" rx="28" ry="18" fill="#16a34a"/>
+          <circle cx="38" cy="56" r="7" fill="#fff"/>
+          <circle cx="53" cy="52" r="6" fill="#f97316"/>
+          <circle cx="64" cy="60" r="6" fill="#eab308"/>
+          <circle cx="44" cy="66" r="5" fill="#dc2626"/>
+          <path d="M35 28 Q38 18 35 12 M50 25 Q53 15 50 9 M65 28 Q68 18 65 12" stroke="#ea580c" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </svg>`
+      },
+      laptop: {
+        label: "Laptop Care",
+        svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <rect x="18" y="20" width="64" height="42" rx="5" fill="#1e3a8a" stroke="#0f172a" stroke-width="3"/>
+          <rect x="23" y="25" width="54" height="32" fill="#38bdf8"/>
+          <path d="M10 64 L90 64 L84 74 L16 74 Z" fill="#94a3b8" stroke="#334155" stroke-width="2"/>
+          <circle cx="50" cy="41" r="10" fill="#fde047"/>
+          <path d="M46 41 L49 44 L55 37" stroke="#15803d" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </svg>`
+      },
+      footwear: {
+        label: "Footwear",
+        svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <path d="M15 62 C15 48 30 45 42 35 L54 44 C64 50 82 52 86 62 L86 70 L15 70 Z" fill="#e11d48" stroke="#881337" stroke-width="3"/>
+          <rect x="14" y="68" width="73" height="8" rx="3" fill="#fff" stroke="#334155" stroke-width="2"/>
+          <line x1="44" y1="43" x2="52" y2="49" stroke="#fde047" stroke-width="3"/>
+          <line x1="50" y1="47" x2="58" y2="53" stroke="#fde047" stroke-width="3"/>
+          <circle cx="74" cy="26" r="12" fill="#fde047" stroke="#d97706" stroke-width="2"/>
+          <text x="74" y="30" text-anchor="middle" font-size="10" font-weight="bold" fill="#92400e">SALE</text>
+        </svg>`
+      },
+      mobile: {
+        label: "Smart Phone",
+        svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <rect x="30" y="12" width="40" height="76" rx="7" fill="#1e293b" stroke="#0f172a" stroke-width="3"/>
+          <rect x="34" y="20" width="32" height="58" rx="3" fill="#38bdf8"/>
+          <circle cx="50" cy="83" r="3" fill="#cbd5e1"/>
+          <rect x="40" y="32" width="20" height="20" rx="4" fill="#fde047"/>
+          <text x="50" y="46" text-anchor="middle" font-size="11" font-weight="bold" fill="#b91c1c">5G</text>
+          <circle cx="76" cy="28" r="13" fill="#dc2626"/>
+          <text x="76" y="32" text-anchor="middle" font-size="9" font-weight="bold" fill="#fff">FREE</text>
+        </svg>`
+      },
+      appliances: {
+        label: "Appliances",
+        svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <rect x="14" y="22" width="42" height="58" rx="4" fill="#e2e8f0" stroke="#1e3a8a" stroke-width="3"/>
+          <line x1="14" y1="44" x2="56" y2="44" stroke="#1e3a8a" stroke-width="2"/>
+          <rect x="62" y="38" width="24" height="42" rx="4" fill="#38bdf8" stroke="#0369a1" stroke-width="3"/>
+          <polygon points="74,14 64,38 84,38" fill="#f59e0b"/>
+          <circle cx="74" cy="58" r="7" fill="#fff"/>
+        </svg>`
+      },
+      clothes: {
+        label: "Fashion",
+        svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <path d="M32 22 L50 30 L68 22 L84 36 L74 48 L66 42 L66 80 L34 80 L34 42 L26 48 L16 36 Z" fill="#ec4899" stroke="#831843" stroke-width="3"/>
+          <circle cx="50" cy="48" r="6" fill="#fde047"/>
+          <circle cx="50" cy="64" r="6" fill="#fde047"/>
+        </svg>`
+      },
+      toys: {
+        label: "Toys",
+        svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="32" cy="28" r="10" fill="#d97706"/>
+          <circle cx="68" cy="28" r="10" fill="#d97706"/>
+          <circle cx="50" cy="46" r="24" fill="#f59e0b" stroke="#92400e" stroke-width="3"/>
+          <circle cx="42" cy="42" r="3" fill="#0f172a"/>
+          <circle cx="58" cy="42" r="3" fill="#0f172a"/>
+          <ellipse cx="50" cy="52" rx="8" ry="6" fill="#fef3c7"/>
+          <circle cx="50" cy="50" r="3" fill="#0f172a"/>
+          <rect x="28" y="72" width="44" height="16" rx="6" fill="#10b981"/>
+        </svg>`
+      },
+      fruits: {
+        label: "Organic Farm",
+        svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <path d="M20 55 L80 55 L72 82 L28 82 Z" fill="#d97706" stroke="#78350f" stroke-width="3"/>
+          <circle cx="36" cy="46" r="13" fill="#dc2626"/>
+          <circle cx="56" cy="44" r="14" fill="#f97316"/>
+          <circle cx="68" cy="50" r="11" fill="#16a34a"/>
+          <path d="M46 28 Q54 16 62 26 Q52 32 46 28 Z" fill="#15803d"/>
+        </svg>`
+      },
+      flats: {
+        label: "3BHK Flats",
+        svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <rect x="24" y="18" width="52" height="68" rx="3" fill="#dbeafe" stroke="#1e3a8a" stroke-width="3"/>
+          <rect x="33" y="27" width="12" height="12" fill="#facc15"/>
+          <rect x="55" y="27" width="12" height="12" fill="#facc15"/>
+          <rect x="33" y="46" width="12" height="12" fill="#facc15"/>
+          <rect x="55" y="46" width="12" height="12" fill="#facc15"/>
+          <rect x="43" y="66" width="14" height="20" fill="#1e3a8a"/>
+          <line x1="12" y1="86" x2="88" y2="86" stroke="#15803d" stroke-width="4"/>
+        </svg>`
+      },
+      books: {
+        label: "Rare Books",
+        svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="62" width="60" height="16" rx="3" fill="#dc2626" stroke="#7f1d1d" stroke-width="2"/>
+          <rect x="24" y="44" width="52" height="16" rx="3" fill="#2563eb" stroke="#1e3a8a" stroke-width="2"/>
+          <rect x="28" y="26" width="44" height="16" rx="3" fill="#16a34a" stroke="#14532d" stroke-width="2"/>
+          <circle cx="74" cy="24" r="12" fill="#fde047" stroke="#d97706" stroke-width="2"/>
+          <text x="74" y="28" text-anchor="middle" font-size="9" font-weight="bold" fill="#92400e">10%</text>
+        </svg>`
+      },
+      furniture: {
+        label: "Furniture",
+        svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="34" width="60" height="24" rx="5" fill="#b45309" stroke="#78350f" stroke-width="3"/>
+          <rect x="14" y="48" width="72" height="22" rx="4" fill="#d97706" stroke="#78350f" stroke-width="3"/>
+          <rect x="22" y="70" width="8" height="12" fill="#451a03"/>
+          <rect x="70" y="70" width="8" height="12" fill="#451a03"/>
+        </svg>`
+      },
+      ev: {
+        label: "EV Scooter",
+        svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="28" cy="70" r="13" fill="#1e293b" stroke="#0f172a" stroke-width="3"/>
+          <circle cx="28" cy="70" r="5" fill="#cbd5e1"/>
+          <circle cx="74" cy="70" r="13" fill="#1e293b" stroke="#0f172a" stroke-width="3"/>
+          <circle cx="74" cy="70" r="5" fill="#cbd5e1"/>
+          <path d="M28 70 L42 48 L64 48 L74 70" stroke="#16a34a" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <path d="M58 26 L66 48" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>
+          <polygon points="48,22 40,36 48,36 44,48 56,33 48,33" fill="#facc15"/>
+        </svg>`
+      },
+      silks: {
+        label: "Silk Sarees",
+        svg: `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <path d="M24 22 L76 22 L82 78 L18 78 Z" fill="#be123c" stroke="#881337" stroke-width="3"/>
+          <rect x="21" y="64" width="58" height="12" fill="#facc15"/>
+          <circle cx="50" cy="42" r="12" fill="#fde047" stroke="#d97706" stroke-width="2"/>
+          <text x="50" y="45" text-anchor="middle" font-size="7" font-weight="bold" fill="#881337">SILK</text>
+        </svg>`
+      }
+    };
+
+    const AD_PROMPTS = [
+      {
+        paper: "PTA-1", icon: "food",
+        label: "Set 01: PTA-1 — Mani Vilas Vegetarian Restaurant",
+        hints: ["Tasty and hygienic", "homemade taste", "200 varieties to select", "purely vegetarian", "Mani Vilas", "V.E. Road", "Tuticorin"],
+        model: {
+          title: "MANI VILAS — PURE VEGETARIAN",
+          slogan: "“Delicious Homemade Taste You Will Love!”",
+          offer: "200+ MOUTH-WATERING VARIETIES TO SELECT!",
+          features: "Tasty and Hygienic Preparation
+Authentic Homemade Taste
+Over 200 Purely Vegetarian Varieties
+Family Dining & Quick Parcel Service",
+          address: "Visit Today: Mani Vilas, V.E. Road, Tuticorin | Ph: 98421 00001"
+        },
+        titleOptions: ["MANI VILAS — PURE VEG", "MANI VILAS FAMILY RESTAURANT"],
+        offerOptions: ["200+ Varieties to Select!", "100% Purely Vegetarian & Hygienic!"]
+      },
+      {
+        paper: "PTA-2", icon: "laptop",
+        label: "Set 02: PTA-2 — Laptop World Service Camp",
+        hints: ["Service camp", "get exciting discount in spare parts", "avail free service camp", "visit your nearest Laptop World"],
+        model: {
+          title: "LAPTOP WORLD — MEGA SERVICE CAMP",
+          slogan: "“Give Your Laptop a Brand-New Speed & Care!”",
+          offer: "FREE SERVICE CAMP + EXCITING DISCOUNT ON SPARE PARTS!",
+          features: "Complete Laptop Check-up & Free Service Camp
+Exciting Discounts on Genuine Spare Parts
+Expert Technicians & Quick Delivery
+All Leading Laptop Brands Serviced",
+          address: "Hurry! Visit Your Nearest LAPTOP WORLD Showroom Today!"
+        },
+        titleOptions: ["LAPTOP WORLD SERVICE CAMP", "MEGA LAPTOP CARE CAMP"],
+        offerOptions: ["FREE Service + Discount on Spare Parts!", "Limited Period Free Check-up!"]
+      },
+      {
+        paper: "PTA-3", icon: "footwear",
+        label: "Set 03: PTA-3 — Shoes and Heals Footwear",
+        hints: ["Footwear for all", "all sizes", "endless variety", "all brands under one roof", "attractive offers", "Shoes and heals", "43, M.G. road, Villupuram"],
+        model: {
+          title: "SHOES AND HEALS — MEGA FOOTWEAR MART",
+          slogan: "“Step Into Comfort & Style for Every Occasion!”",
+          offer: "ATTRACTIVE OFFERS — ALL BRANDS UNDER ONE ROOF!",
+          features: "Footwear for All Age Groups
+All Sizes & Endless Variety Available
+Top National & International Brands Under One Roof
+Special Festival & Combo Discounts",
+          address: "Visit: Shoes and Heals, 43, M.G. Road, Villupuram"
+        },
+        titleOptions: ["SHOES AND HEALS", "SHOES & HEALS FOOTWEAR"],
+        offerOptions: ["All Brands Under One Roof!", "Attractive Offers on All Sizes!"]
+      },
+      {
+        paper: "PTA-4", icon: "mobile",
+        label: "Set 04: PTA-4 — Mobile World Ulundurpet",
+        hints: ["Mobile World", "Smart phones", "Accessories", "Recharges", "Free scratch card on every purchase of mobile", "Flower Bazaar, Ulundurpet"],
+        model: {
+          title: "MOBILE WORLD — SMARTPHONE HUB",
+          slogan: "“Stay Connected with the Latest Smart Technology!”",
+          offer: "FREE SCRATCH CARD ON EVERY MOBILE PURCHASE!",
+          features: "Latest 5G Smart Phones of All Top Brands
+Branded Mobile Accessories & Covers
+Instant SIM & All-Network Recharges
+Assured Gift via Free Scratch Card",
+          address: "Mobile World, Flower Bazaar, Ulundurpet"
+        },
+        titleOptions: ["MOBILE WORLD", "MOBILE WORLD SHOWROOM"],
+        offerOptions: ["FREE Scratch Card on Every Mobile!", "Smart Phones, Accessories & Recharges!"]
+      },
+      {
+        paper: "PTA-5", icon: "food",
+        label: "Set 05: PTA-5 — Family Restaurant",
+        hints: ["Home made taste", "Hygiene", "Family Restaurant", "Fresh juice available", "Free home delivery", "cards accepted"],
+        model: {
+          title: "ROYAL FAMILY RESTAURANT",
+          slogan: "“Wholesome Homemade Taste for the Whole Family!”",
+          offer: "FREE HOME DELIVERY | ALL CARDS ACCEPTED!",
+          features: "Authentic Homemade Taste & 100% Hygiene
+Spacious A/C Family Dining Hall
+Fresh Fruit Juices & Starters Available
+Fast Free Home Delivery & All Cards Accepted",
+          address: "Main Bazaar Road, Near Bus Stand | Call for Free Delivery: 98421 12345"
+        },
+        titleOptions: ["ROYAL FAMILY RESTAURANT", "SPICE GARDEN FAMILY RESTAURANT"],
+        offerOptions: ["FREE Home Delivery | Cards Accepted!", "Fresh Juices & Homemade Taste!"]
+      },
+      {
+        paper: "MDL-2019", icon: "appliances",
+        label: "Set 06: Govt Model 2019 — Aadhi & Co. Home Appliances",
+        hints: ["Home appliances", "Aadi Sale", "20-50%", "Special Combo Offers", "Aadhi & Co.", "Raja Street, Chennai"],
+        model: {
+          title: "AADHI & CO. — HOME APPLIANCES",
+          slogan: "“Upgrade Your Home This Aadi Season!”",
+          offer: "GRAND AADI SALE: 20% – 50% OFF + COMBO OFFERS!",
+          features: "Mixers, Grinders, Fans, LED TVs & Refrigerators
+Flat 20% to 50% Aadi Discount
+Exciting Special Combo Offers
+Easy EMI & Warranty Available",
+          address: "Aadhi & Co., Raja Street, Chennai"
+        },
+        titleOptions: ["AADHI & CO. HOME APPLIANCES", "AADHI & CO. AADI MEGA SALE"],
+        offerOptions: ["AADI SALE: 20% – 50% OFF!", "Special Combo Offers!"]
+      },
+      {
+        paper: "SEP-2020", icon: "clothes",
+        label: "Set 07: Sep 2020 — Raj Apparels Aadi Sale",
+        hints: ["Raj Apparels", "Aadi Sale", "40%", "Special combo offers", "Buy 1 Get 1", "West street", "Madurai"],
+        model: {
+          title: "RAJ APPARELS — FASHION SHOWROOM",
+          slogan: "“Celebrate Style & Savings This Aadi!”",
+          offer: "AADI SALE: FLAT 40% OFF + BUY 1 GET 1 FREE!",
+          features: "Trendy Collections for Men, Women & Kids
+Flat 40% Discount on Selected Styles
+Buy 1 Get 1 Free & Special Combo Offers
+Air-Conditioned Mega Showroom",
+          address: "Raj Apparels, West Street, Madurai"
+        },
+        titleOptions: ["RAJ APPARELS", "RAJ APPARELS MEGA SALE"],
+        offerOptions: ["40% OFF + BUY 1 GET 1!", "Special Aadi Combo Offers!"]
+      },
+      {
+        paper: "SEP-2021", icon: "appliances",
+        label: "Set 08: Sep 2021 — Vivek & Co. Raj Appliances",
+        hints: ["Raj appliances", "Aadi Sale", "20-50%", "special offers", "first hundred", "special prizes", "Vivek and co.", "Gandhi Road", "Trichy"],
+        model: {
+          title: "VIVEK AND CO. — RAJ APPLIANCES",
+          slogan: "“Smart Appliances at Unbeatable Aadi Prices!”",
+          offer: "AADI SALE 20–50% OFF | SPECIAL PRIZES FOR FIRST 100!",
+          features: "Complete Range of Raj Home Appliances
+20% to 50% Mega Aadi Discount
+Special Prizes for the First Hundred Customers
+Attractive Exchange & Combo Offers",
+          address: "Vivek and Co., Gandhi Road, Trichy"
+        },
+        titleOptions: ["VIVEK AND CO. — RAJ APPLIANCES", "RAJ APPLIANCES AADI SALE"],
+        offerOptions: ["20–50% OFF + Prizes for First 100!", "Special Aadi Offers!"]
+      },
+      {
+        paper: "MAY-2022", icon: "toys",
+        label: "Set 09: May 2022 — Eco-Friendly Toys Salem",
+        hints: ["Colourful and beautiful toys", "Eco-friendly", "non-toxic", "handy", "buy one get one", "discount 10%", "4, Amman Koil Street, Salem"],
+        model: {
+          title: "KIDZ JOY — ECO-FRIENDLY TOY WORLD",
+          slogan: "“Safe, Creative & Joyful Playtime for Every Child!”",
+          offer: "BUY 1 GET 1 FREE + EXTRA 10% DISCOUNT!",
+          features: "Colourful and Beautiful Handcrafted Toys
+100% Eco-Friendly & Non-Toxic Materials
+Lightweight, Handy & Safe for Toddlers
+Buy One Get One Offer + 10% Discount",
+          address: "Visit: 4, Amman Koil Street, Salem"
+        },
+        titleOptions: ["KIDZ JOY ECO-TOYS", "WONDER TOY WORLD SALEM"],
+        offerOptions: ["BUY 1 GET 1 + 10% DISCOUNT!", "100% Eco-Friendly & Non-Toxic!"]
+      },
+      {
+        paper: "AUG-2022", icon: "clothes",
+        label: "Set 10: Aug 2022 — T. Nagar Mega Dress Sale",
+        hints: ["Gorgeous and colourful dresses", "Attractive prices", "All types", "Men's wear", "Kid's wear", "buy one get one", "Aadi offer", "Mega sale", "No. 5, North Usmaan Road, T. Nagar"],
+        model: {
+          title: "ROYAL SILKS & READYMADES — MEGA SALE",
+          slogan: "“Dress Gorgeous, Save Big!”",
+          offer: "AADI MEGA SALE: BUY 1 GET 1 FREE!",
+          features: "Gorgeous and Colourful Dresses at Attractive Prices
+All Types of Men's Wear, Women's & Kid's Wear
+Unbeatable Buy One Get One Aadi Offer
+Fresh Designer Arrivals",
+          address: "No. 5, North Usman Road, T. Nagar, Chennai"
+        },
+        titleOptions: ["T. NAGAR FASHION MEGA SALE", "ROYAL APPARELS — T. NAGAR"],
+        offerOptions: ["BUY 1 GET 1 — AADI MEGA SALE!", "Attractive Prices on All Types!"]
+      },
+      {
+        paper: "APR-2023", icon: "mobile",
+        label: "Set 11: Apr 2023 — Mobile Galaxy Trichy",
+        hints: ["Mobile Galaxy", "Smart phones", "accessories", "SIM cards", "Recharge", "Free power banks on Mobile purchase", "No. 1, Toll Gate, Trichy"],
+        model: {
+          title: "MOBILE GALAXY — DIGITAL STORE",
+          slogan: "“Your One-Stop Destination for Smart Phones!”",
+          offer: "FREE POWER BANK ON EVERY MOBILE PURCHASE!",
+          features: "Latest Smart Phones & Branded Accessories
+Instant New SIM Cards & Quick Recharges
+Free Power Banks on Every Mobile Purchase
+0% Down Payment & Easy EMI",
+          address: "Mobile Galaxy, No. 1, Toll Gate, Trichy"
+        },
+        titleOptions: ["MOBILE GALAXY", "MOBILE GALAXY TRICHY"],
+        offerOptions: ["FREE Power Bank on Mobile Purchase!", "Smart Phones, SIM Cards & Recharge!"]
+      },
+      {
+        paper: "JUN-2023", icon: "fruits",
+        label: "Set 12: Jun 2023 — Organic Fruits & Vegetables Salem",
+        hints: ["Fruits and Vegetables", "Organic", "fresh from farms", "free home delivery", "63, MRC Road, Salem"],
+        model: {
+          title: "GREEN HARVEST — ORGANIC FARM STORE",
+          slogan: "“Eat Healthy, Live Fresh — Straight from Farms!”",
+          offer: "100% ORGANIC + FREE HOME DELIVERY!",
+          features: "Fresh Organic Fruits and Vegetables
+Harvested Daily — Fresh from Farms
+Chemical-Free & Nutritious Produce
+Doorstep Free Home Delivery",
+          address: "Visit: 63, MRC Road, Salem | Order Today!"
+        },
+        titleOptions: ["GREEN HARVEST ORGANIC MART", "FRESH FARM ORGANIC STORE"],
+        offerOptions: ["100% Organic + Free Home Delivery!", "Fresh from Farms Daily!"]
+      },
+      {
+        paper: "MAR-2024", icon: "food",
+        label: "Set 13: Mar 2024 — Mani Vilas Madurai",
+        hints: ["Tasty and hygienic", "home made taste", "200 varieties to select", "Purely vegetarian", "special combo offers", "Icecream and Fruit juices", "Mani Vilas", "M.G. Road, Madurai"],
+        model: {
+          title: "MANI VILAS — PURE VEG RESTAURANT",
+          slogan: "“Pure Vegetarian Delights with Homemade Love!”",
+          offer: "200 VARIETIES + SPECIAL COMBO OFFERS!",
+          features: "Tasty and Hygienic Homemade Taste
+200 Purely Vegetarian Varieties to Select
+Special Combo Offers for Families
+Fresh Ice Cream and Fruit Juices Available",
+          address: "Mani Vilas, M.G. Road, Madurai"
+        },
+        titleOptions: ["MANI VILAS — MADURAI", "MANI VILAS PURE VEG"],
+        offerOptions: ["Special Combo Offers + 200 Varieties!", "Ice Cream & Fruit Juices Available!"]
+      },
+      {
+        paper: "JUL-2024", icon: "flats",
+        label: "Set 14: Jul 2024 — M.R. Builders Flats Erode",
+        hints: ["Three bedroom bath attached flats", "sale", "Erode", "all amenities", "play ground, mini theatre", "near railway station", "semi furnished", "M.R. Builders", "Erode-19"],
+        model: {
+          title: "M.R. BUILDERS — LUXURY 3BHK FLATS",
+          slogan: "“Your Dream Home Near Erode Railway Station!”",
+          offer: "SEMI-FURNISHED 3BHK FLATS FOR SALE!",
+          features: "Spacious Three-Bedroom Bath-Attached Flats
+All Modern Amenities: Playground & Mini Theatre
+Prime Location Near Railway Station
+Ready-to-Move Semi-Furnished Apartments",
+          address: "Contact: M.R. Builders, Erode – 19 | Book Your Site Visit Today!"
+        },
+        titleOptions: ["M.R. BUILDERS — 3BHK FLATS", "M.R. RESIDENCY ERODE"],
+        offerOptions: ["Semi-Furnished 3BHK Flats for Sale!", "Near Railway Station + All Amenities!"]
+      },
+      {
+        paper: "APR-2025", icon: "books",
+        label: "Set 15: Apr 2025 — Anbu Book Shop Ooty",
+        hints: ["A collection of Rare books", "More than 2000 books", "Story", "Fiction", "10 languages", "10% OFFER for school children", "ANBU BOOK SHOP", "No. 10 AVILA Convent Road", "Ooty"],
+        model: {
+          title: "ANBU BOOK SHOP — TREASURE OF BOOKS",
+          slogan: "“Read More, Grow Wise — A World of Rare Books!”",
+          offer: "10% SPECIAL OFFER FOR SCHOOL CHILDREN!",
+          features: "A Rare Collection of More Than 2,000 Books
+Story Books, Fiction, Classics & Reference
+Books Available in 10 Languages
+Exclusive 10% Discount for School Children",
+          address: "ANBU BOOK SHOP, No. 10, Avila Convent Road, Ooty"
+        },
+        titleOptions: ["ANBU BOOK SHOP — OOTY", "ANBU RARE BOOK GALLERY"],
+        offerOptions: ["10% OFFER for School Children!", "2000+ Books in 10 Languages!"]
+      },
+      {
+        paper: "JUL-2025", icon: "furniture",
+        label: "Set 16: Jul 2025 — Mega Furniture Sale",
+        hints: ["Sale of furniture", "wooden chairs", "dining tables", "teak wood tables", "comfortable sofa cum bed", "all under one roof", "door delivery", "20% less", "hurry"],
+        model: {
+          title: "ROYAL TEAK & FURNITURE PALACE",
+          slogan: "“Comfort & Elegance Crafted in Pure Teak Wood!”",
+          offer: "HURRY! FLAT 20% LESS + FREE DOOR DELIVERY!",
+          features: "Grand Sale of Wooden Chairs & Dining Tables
+Premium Teak Wood Tables & Wardrobes
+Comfortable Sofa-cum-Bed — All Under One Roof
+20% Discount + Safe Door Delivery",
+          address: "Hurry! Visit Our Mega Furniture Showroom Today!"
+        },
+        titleOptions: ["ROYAL FURNITURE PALACE", "GRAND TEAK FURNITURE SALE"],
+        offerOptions: ["FLAT 20% LESS + DOOR DELIVERY!", "All Furniture Under One Roof!"]
+      },
+      {
+        paper: "MAR-2026", icon: "ev",
+        label: "Set 17: Mar 2026 — Garuda Motors EV World Nagercoil",
+        hints: ["Garuda motors", "EV World", "Two wheelers", "Electric", "Eco friendly", "Long range", "Budget friendly", "Long life", "No. 25 Carmel convent road", "Nagercoil"],
+        model: {
+          title: "GARUDA MOTORS — EV WORLD",
+          slogan: "“Ride Green, Save Fuel, Go Electric!”",
+          offer: "ECO-FRIENDLY, LONG-RANGE & BUDGET-FRIENDLY EVs!",
+          features: "Next-Gen Electric Two Wheelers
+100% Eco-Friendly & Zero Emission
+Long Range Battery with Long Life Warranty
+Budget-Friendly Pricing & Easy Finance",
+          address: "Garuda Motors, No. 25, Carmel Convent Road, Nagercoil"
+        },
+        titleOptions: ["GARUDA MOTORS — EV WORLD", "GARUDA ELECTRIC TWO WHEELERS"],
+        offerOptions: ["Long Range & Budget-Friendly EVs!", "Go Green with Garuda EV World!"]
+      },
+      {
+        paper: "JUL-2026", icon: "silks",
+        label: "Set 18: Jul 2026 — KK Silks Rajapalayam",
+        hints: ["KK Silks", "all varieties", "latest collections", "low cost", "authorised silk mark showroom", "festival offers", "traditional and colourful silk sarees", "good customer service", "Gandhi Road, Rajapalayam"],
+        model: {
+          title: "KK SILKS — SILK MARK SHOWROOM",
+          slogan: "“Weaving Tradition & Elegance for Every Festival!”",
+          offer: "GRAND FESTIVAL OFFERS AT LOW COST!",
+          features: "Authorised Silk Mark Showroom
+Traditional and Colourful Silk Sarees
+All Varieties & Latest Bridal Collections
+Low Cost & Warm Customer Service",
+          address: "KK Silks, Gandhi Road, Rajapalayam"
+        },
+        titleOptions: ["KK SILKS — RAJAPALAYAM", "KK SILKS AUTHORISED SHOWROOM"],
+        offerOptions: ["Festival Offers + Low Cost!", "Authorised Silk Mark Showroom!"]
+      }
+    ];
+
+    const selectEl = document.getElementById("ad-select");
+    AD_PROMPTS.forEach((p, i) => {
+      const opt = document.createElement("option");
+      opt.value = i;
+      opt.textContent = p.label;
+      selectEl.appendChild(opt);
+    });
+
+    // Build Picture Gallery Thumbnails
+    const galleryEl = document.getElementById("pic-gallery");
+    Object.entries(SVG_ICONS).forEach(([key, obj]) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "pic-thumb";
+      btn.dataset.iconKey = key;
+      btn.innerHTML = `${obj.svg}<span>${obj.label}</span>`;
+      btn.onclick = () => selectIcon(key);
+      galleryEl.appendChild(btn);
+    });
+
+    let currentIdx = 0;
+    let selectedIconKey = "food";
+    let customImageDataUrl = null;
+    let celebratedFullScore = false;
+
+    function selectIcon(key) {
+      selectedIconKey = key;
+      customImageDataUrl = null;
+      document.querySelectorAll(".pic-thumb").forEach(el => {
+        el.classList.toggle("active", el.dataset.iconKey === key);
+      });
+      document.getElementById("view-pic-box").innerHTML = SVG_ICONS[key].svg;
+    }
+
+    function handleCustomImage(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        customImageDataUrl = e.target.result;
+        document.querySelectorAll(".pic-thumb").forEach(el => el.classList.remove("active"));
+        document.getElementById("view-pic-box").innerHTML = `<img src="${customImageDataUrl}" alt="Ad Picture" />`;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function setPicLayout(mode) {
+      const zone = document.getElementById("poster-body-zone");
+      if (mode === "side") {
+        zone.classList.add("side-layout");
+      } else {
+        zone.classList.remove("side-layout");
+      }
+    }
+
+    function launchConfetti(count = 65) {
+      const canvas = document.getElementById("confetti-canvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ["#f43f5e", "#3b82f6", "#10b981", "#f59e0b", "#8b5cf6", "#ec4899"];
+      const pieces = Array.from({ length: count }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height * 0.35 - 30,
+        w: Math.random() * 9 + 5,
+        h: Math.random() * 6 + 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        vx: (Math.random() - 0.5) * 6,
+        vy: Math.random() * 4 + 2.5,
+        rot: Math.random() * 360,
+        vrot: (Math.random() - 0.5) * 10
+      }));
+      let frames = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vrot;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        frames++;
+        if (frames < 75) requestAnimationFrame(draw);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      requestAnimationFrame(draw);
+    }
+
+
+    let isPosterLocked = false;
+    let lockedEvaluation = null;
+
+    function evaluatePosterDetailed() {
+      const title = document.getElementById("inp-title").value.trim();
+      const slogan = document.getElementById("inp-slogan").value.trim();
+      const offer = document.getElementById("inp-offer").value.trim();
+      const featuresRaw = document.getElementById("inp-features").value.trim();
+      const address = document.getElementById("inp-address").value.trim();
+      const item = AD_PROMPTS[currentIdx];
+
+      const cBox = 1;
+      const cTitle = title.length >= 3 ? 1 : 0;
+      const cOffer = (offer.length >= 3 || slogan.length >= 4) ? 1 : 0;
+      const cFeat = featuresRaw.length >= 6 ? 1 : 0;
+      const cAddr = address.length >= 4 ? 1 : 0;
+
+      const totalMarks = cBox + cTitle + cOffer + cFeat + cAddr;
+
+      const combinedText = `${title} ${slogan} ${offer} ${featuresRaw} ${address}`.toLowerCase();
+      let covered = 0;
+      item.hints.forEach(h => {
+        const hWords = h.toLowerCase().split(/\s+/).filter(w => w.length > 2);
+        if (hWords.length === 0 || hWords.some(w => combinedText.includes(w))) covered++;
+      });
+
+      return {
+        totalMarks,
+        cBox,
+        cTitle,
+        cOffer,
+        cFeat,
+        cAddr,
+        covered,
+        totalHints: item.hints.length
+      };
+    }
+
+    function createAndLockPoster() {
+      updatePoster();
+      const ev = evaluatePosterDetailed();
+      isPosterLocked = true;
+      lockedEvaluation = ev;
+
+      document.body.classList.add("locked-mode");
+      ["inp-title", "inp-slogan", "inp-offer", "inp-features", "inp-address", "ad-select"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.disabled = true;
+      });
+
+      document.getElementById("locked-banner").style.display = "flex";
+      document.getElementById("btn-create-lock").textContent = "🔒 Poster Locked (" + ev.totalMarks + "/5)";
+      document.getElementById("btn-create-lock").disabled = true;
+
+      const evalCard = document.getElementById("eval-card");
+      evalCard.style.display = "block";
+      document.getElementById("eval-summary-heading").textContent =
+        `Evaluated Score: ${ev.totalMarks} / 5 Marks  |  Hints Matched: ${ev.covered} / ${ev.totalHints}`;
+
+      document.getElementById("eval-breakdown-list").innerHTML = `
+        <div class="eval-row"><span>1. Catchy Brand / Shop Title</span><strong>${ev.cTitle} / 1 Mark</strong></div>
+        <div class="eval-row"><span>2. Slogan & Special Offer Star Badge</span><strong>${ev.cOffer} / 1 Mark</strong></div>
+        <div class="eval-row"><span>3. Key Features & Exam Hints (${ev.covered}/${ev.totalHints})</span><strong>${ev.cFeat} / 1 Mark</strong></div>
+        <div class="eval-row"><span>4. Address / Contact Details</span><strong>${ev.cAddr} / 1 Mark</strong></div>
+        <div class="eval-row" style="border-bottom:none;"><span>5. Bordered Box & Visual Picture</span><strong>${ev.cBox} / 1 Mark</strong></div>
+      `;
+
+      if (ev.totalMarks >= 4) {
+        launchConfetti(85);
+      }
+    }
+
+    function unlockPoster() {
+      isPosterLocked = false;
+      lockedEvaluation = null;
+      document.body.classList.remove("locked-mode");
+      ["inp-title", "inp-slogan", "inp-offer", "inp-features", "inp-address", "ad-select"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.disabled = false;
+      });
+      document.getElementById("locked-banner").style.display = "none";
+      document.getElementById("btn-create-lock").textContent = "✅ Create & Lock Poster (Finish)";
+      document.getElementById("btn-create-lock").disabled = false;
+      document.getElementById("eval-card").style.display = "none";
+    }
+
+    function loadAdPrompt() {
+      currentIdx = Number(selectEl.value) || 0;
+      celebratedFullScore = false;
+      const item = AD_PROMPTS[currentIdx];
+
+      selectIcon(item.icon || "food");
+
+      document.getElementById("prompt-paper-label").textContent =
+        `Question 39 (${item.paper}): Prepare an attractive advertisement using the hints below:`;
+
+      const pillsWrap = document.getElementById("hint-pills");
+      pillsWrap.innerHTML = "";
+      item.hints.forEach(h => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "hint-pill";
+        btn.textContent = h;
+        btn.onclick = () => insertHintIntoPoster(h);
+        pillsWrap.appendChild(btn);
+      });
+
+      const titleChoices = document.getElementById("choices-title");
+      titleChoices.innerHTML = "";
+      item.titleOptions.forEach(t => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "choice-chip";
+        b.textContent = "+ " + t;
+        b.onclick = () => {
+          document.getElementById("inp-title").value = t;
+          updatePoster();
+        };
+        titleChoices.appendChild(b);
+      });
+
+      const offerChoices = document.getElementById("choices-offer");
+      offerChoices.innerHTML = "";
+      item.offerOptions.forEach(o => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "choice-chip";
+        b.textContent = "+ " + o;
+        b.onclick = () => {
+          document.getElementById("inp-offer").value = o;
+          updatePoster();
+        };
+        offerChoices.appendChild(b);
+      });
+
+      unlockPoster();
+      clearPoster();
+    }
+
+    function insertHintIntoPoster(hintText) {
+      const lower = hintText.toLowerCase();
+      if (lower.includes("road") || lower.includes("street") || lower.includes("bazaar") || lower.includes("trichy") || lower.includes("madurai") || lower.includes("salem") || lower.includes("tuticorin") || lower.includes("chennai") || lower.includes("erode") || lower.includes("ooty") || lower.includes("nagercoil") || lower.includes("rajapalayam") || lower.includes("villupuram") || lower.includes("ulundurpet") || lower.includes("toll gate")) {
+        const cur = document.getElementById("inp-address").value.trim();
+        document.getElementById("inp-address").value = cur ? `${cur}, ${hintText}` : hintText;
+      } else if (lower.includes("%") || lower.includes("offer") || lower.includes("free") || lower.includes("buy 1") || lower.includes("buy one") || lower.includes("sale") || lower.includes("less")) {
+        document.getElementById("inp-offer").value = hintText.toUpperCase() + "!";
+      } else {
+        const featEl = document.getElementById("inp-features");
+        const lines = featEl.value.trim();
+        featEl.value = lines ? `${lines}
+${hintText}` : hintText;
+      }
+      updatePoster();
+    }
+
+    function autoFillModel() {
+      const item = AD_PROMPTS[currentIdx];
+      selectIcon(item.icon || "food");
+      const m = item.model;
+      document.getElementById("inp-title").value = m.title;
+      document.getElementById("inp-slogan").value = m.slogan;
+      document.getElementById("inp-offer").value = m.offer;
+      document.getElementById("inp-features").value = m.features;
+      document.getElementById("inp-address").value = m.address;
+      updatePoster();
+    }
+
+    function clearPoster() {
+      document.getElementById("inp-title").value = "";
+      document.getElementById("inp-slogan").value = "";
+      document.getElementById("inp-offer").value = "";
+      document.getElementById("inp-features").value = "";
+      document.getElementById("inp-address").value = "";
+      updatePoster();
+    }
+
+    function setTheme(themeCls, btn) {
+      const poster = document.getElementById("ad-poster");
+      poster.classList.remove("theme-royal", "theme-festive", "theme-emerald", "theme-sunset");
+      poster.classList.add(themeCls);
+      document.querySelectorAll(".swatch-btn").forEach(s => s.classList.remove("active"));
+      btn.classList.add("active");
+    }
+
+    function setBorder(borderCls) {
+      const poster = document.getElementById("ad-poster");
+      poster.classList.remove("border-double", "border-solid", "border-dashed");
+      poster.classList.add(borderCls);
+    }
+
+    function updatePoster() {
+      const title = document.getElementById("inp-title").value.trim();
+      const slogan = document.getElementById("inp-slogan").value.trim();
+      const offer = document.getElementById("inp-offer").value.trim();
+      const featuresRaw = document.getElementById("inp-features").value.trim();
+      const address = document.getElementById("inp-address").value.trim();
+
+      document.getElementById("view-title").textContent = title || "YOUR BRAND TITLE HERE";
+      document.getElementById("view-slogan").textContent = slogan || "“Your Catchy Slogan Appears Here”";
+      document.getElementById("view-offer").textContent = offer || "SPECIAL OFFER / HIGHLIGHT";
+
+      const ul = document.getElementById("view-features");
+      ul.innerHTML = "";
+      const lines = featuresRaw ? featuresRaw.split(/
++/).filter(Boolean) : ["Add key features from the hints..."];
+      lines.forEach(line => {
+        const li = document.createElement("li");
+        li.textContent = line;
+        ul.appendChild(li);
+      });
+
+      document.getElementById("view-address").textContent = address || "Address & Contact Details | Hurry! Visit Today!";
+
+      let marks = 1; // 1 mark for bordered box + visual picture
+      const hasTitle = title.length >= 3;
+      const hasOffer = offer.length >= 3 || slogan.length >= 4;
+      const hasFeatures = featuresRaw.length >= 6;
+      const hasAddress = address.length >= 4;
+
+      if (hasTitle) marks++;
+      if (hasOffer) marks++;
+      if (hasFeatures) marks++;
+      if (hasAddress) marks++;
+
+      toggleMarkTag("tag-title", hasTitle);
+      toggleMarkTag("tag-offer", hasOffer);
+      toggleMarkTag("tag-features", hasFeatures);
+      toggleMarkTag("tag-address", hasAddress);
+
+      document.getElementById("meter-score").textContent = `Score: ${marks} / 5 Marks`;
+
+      const combinedText = `${title} ${slogan} ${offer} ${featuresRaw} ${address}`.toLowerCase();
+      const item = AD_PROMPTS[currentIdx];
+      let covered = 0;
+      document.querySelectorAll(".hint-pill").forEach((pill, idx) => {
+        const hWords = item.hints[idx].toLowerCase().split(/\s+/).filter(w => w.length > 2);
+        const matched = hWords.length === 0 || hWords.some(w => combinedText.includes(w));
+        pill.classList.toggle("used", matched);
+        if (matched) covered++;
+      });
+      document.getElementById("hints-covered").textContent = `${covered} / ${item.hints.length} Hints`;
+
+      if (marks === 5 && covered >= Math.ceil(item.hints.length * 0.6) && !celebratedFullScore) {
+        celebratedFullScore = true;
+        launchConfetti(70);
+      }
+    }
+
+    function toggleMarkTag(id, ok) {
+      const el = document.getElementById(id);
+      el.classList.toggle("earned", ok);
+      el.textContent = ok ? "Earned +1 Mark" : "+1 Mark";
+    }
+
+    function speakPrompt() {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const item = AD_PROMPTS[currentIdx];
+      const u = new SpeechSynthesisUtterance(
+        `Prepare an attractive advertisement using the hints: ${item.hints.join(", ")}.`
+      );
+      u.lang = "en-IN";
+      u.rate = 0.8;
+      window.speechSynthesis.speak(u);
+    }
+
+    function nextAdPrompt() {
+      currentIdx = (currentIdx + 1) % AD_PROMPTS.length;
+      selectEl.value = currentIdx;
+      loadAdPrompt();
+    }
+
+    function shareAdWhatsApp() {
+      const name = document.getElementById("stu-name").value.trim() || "Student";
+      const school = document.getElementById("stu-school").value.trim() || "GHSS";
+      const item = AD_PROMPTS[currentIdx];
+      const title = document.getElementById("view-title").textContent;
+      const offer = document.getElementById("view-offer").textContent;
+      const _ev = evaluatePosterDetailed(); const scoreText = `Evaluated Score: ${_ev.totalMarks} / 5 Marks (Hints: ${_ev.covered}/${_ev.totalHints})`;
+
+      const msg =
+        `*ENGLISH TEACHERS HUB THENI*
+` +
+        `*SSLC ADVERTISEMENT DESIGN GAME (Q.39)*
+` +
+        `----------------------------
+` +
+        `Student: *${name}* (${school})
+` +
+        `Task: *${item.label}*
+` +
+        `Ad Title: *${title}*
+` +
+        `Offer: *${offer}*
+` +
+        `Rubric Result: *${scoreText}*
+` +
+        `----------------------------
+` +
+        `Courtesy: T.S.RAMACHANDRAN, ELT, GHSS ERASAKKANAYAKANUR`;
+
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    function renderSvgOrCustomToCanvas(callback) {
+      const canvas = document.createElement("canvas");
+      canvas.width = 240;
+      canvas.height = 240;
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, 240, 240);
+
+      const img = new Image();
+      img.onload = function() {
+        ctx.drawImage(img, 10, 10, 220, 220);
+        callback(canvas.toDataURL("image/png"));
+      };
+      img.onerror = function() {
+        callback(null);
+      };
+
+      if (customImageDataUrl) {
+        img.src = customImageDataUrl;
+      } else {
+        const svgStr = SVG_ICONS[selectedIconKey].svg;
+        const svgBlob = new Blob([svgStr], { type: "image/svg+xml;charset=utf-8" });
+        const url = URL.createObjectURL(svgBlob);
+        img.src = url;
+      }
+    }
+
+    function downloadPosterPDF() {
+      renderSvgOrCustomToCanvas(function(imgDataUrl) {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF("p", "mm", "a4");
+        const name = document.getElementById("stu-name").value.trim() || "Student";
+        const school = document.getElementById("stu-school").value.trim() || "GHSS Erasakkanayakanur";
+        const item = AD_PROMPTS[currentIdx];
+        const title = document.getElementById("view-title").textContent;
+        const slogan = document.getElementById("view-slogan").textContent;
+        const offer = document.getElementById("view-offer").textContent;
+        const features = document.getElementById("inp-features").value.trim().split(/
++/).filter(Boolean);
+        const address = document.getElementById("view-address").textContent;
+        const _ev = evaluatePosterDetailed(); const scoreText = `Evaluated Score: ${_ev.totalMarks} / 5 Marks (Hints: ${_ev.covered}/${_ev.totalHints})`;
+
+        // Top Header
+        doc.setFillColor(30, 58, 138);
+        doc.rect(10, 10, 190, 22, "F");
+        doc.setTextColor(253, 224, 71);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(14);
+        doc.text("ENGLISH TEACHERS HUB THENI", 105, 19, { align: "center" });
+        doc.setTextColor(255, 255, 255);
+        doc.setFontSize(9.5);
+        doc.text("BY T.S.RAMACHANDRAN, ELT, GHSS ERASAKKANAYAKANUR", 105, 27, { align: "center" });
+
+        // Student Info
+        doc.setTextColor(15, 23, 42);
+        doc.setFontSize(10.5);
+        doc.text(`Student: ${name}   |   School: ${school}`, 15, 41);
+        doc.text(`Question: ${item.label}   |   ${scoreText}`, 15, 48);
+
+        // Ornate Advertisement Box
+        doc.setDrawColor(30, 58, 138);
+        doc.setLineWidth(1.5);
+        doc.rect(20, 56, 170, 168);
+        doc.setDrawColor(217, 119, 6);
+        doc.setLineWidth(0.6);
+        doc.rect(23, 59, 164, 162);
+
+        // Ad Banner
+        doc.setFillColor(30, 58, 138);
+        doc.roundedRect(28, 65, 154, 16, 3, 3, "F");
+        doc.setTextColor(253, 224, 71);
+        doc.setFontSize(15);
+        doc.text(title.toUpperCase(), 105, 75.5, { align: "center" });
+
+        // Slogan
+        doc.setTextColor(30, 41, 59);
+        doc.setFont("times", "italic");
+        doc.setFontSize(13);
+        doc.text(slogan, 105, 91, { align: "center" });
+
+        // Offer Pill
+        doc.setFillColor(220, 38, 38);
+        doc.roundedRect(36, 97, 138, 13, 4, 4, "F");
+        doc.setTextColor(255, 255, 255);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(11);
+        doc.text(offer, 105, 105.5, { align: "center" });
+
+        // Embedded Illustration Picture on Left + Features on Right
+        if (imgDataUrl) {
+          doc.setDrawColor(30, 58, 138);
+          doc.setLineWidth(0.6);
+          doc.roundedRect(30, 118, 46, 46, 3, 3, "S");
+          doc.addImage(imgDataUrl, "PNG", 31, 119, 44, 44);
+        }
+
+        doc.setTextColor(15, 23, 42);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(11);
+        let y = 124;
+        (features.length ? features : ["Key Product Highlights"]).forEach(f => {
+          const lines = doc.splitTextToSize("* " + f, 98);
+          doc.text(lines, 82, y);
+          y += lines.length * 6.5;
+        });
+
+        // Address Footer inside Poster
+        doc.setFillColor(30, 58, 138);
+        doc.roundedRect(28, 198, 154, 16, 3, 3, "F");
+        doc.setTextColor(255, 255, 255);
+        doc.setFontSize(10.5);
+        doc.text(address, 105, 208, { align: "center" });
+
+        // Footer Credit
+        doc.setTextColor(71, 85, 105);
+        doc.setFontSize(9.5);
+        doc.text("Courtesy: T.S.RAMACHANDRAN, ELT, GHSS ERASAKKANAYAKANUR", 105, 238, { align: "center" });
+
+        doc.save(`${name.replace(/\s+/g, "_")}_SSLC_Advertisement_Poster.pdf`);
+      });
+    }
+
+    loadAdPrompt();
+  </script>
+</body>
+</html>
